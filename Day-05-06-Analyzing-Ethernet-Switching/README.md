@@ -15,6 +15,8 @@ This lab focuses on understanding how Ethernet switches operate within a local a
 
 The network consists of two Cisco 2960 switches and four PCs connected within the 192.168.1.0/24 network.
 
+![Network Topology](Screenshot%202026-11-10%20181539.png)
+
 | Device | IP Address | Connected Switch | Interface |
 |--------|------------|------------------|-----------|
 | PC1 | 192.168.1.1 | SW1 | Fa0/1 |
@@ -45,6 +47,10 @@ PC1 generated an ARP broadcast request, which was flooded by SW1 and SW2 through
 
 I used Packet Tracer Simulation Mode to observe the ARP request and reply as they traveled through the network.
 
+![ARP Traffic Simulation](Screenshot%202026-11-10%20182056.png)
+
+*ARP broadcast traffic traveling through both switches, followed by the ARP reply from PC3.*
+
 ### 2. Testing Connectivity with ICMP
 
 After ARP resolution was completed, ICMP traffic traveled between PC1 and PC3 through both switches.
@@ -54,6 +60,10 @@ Traffic path:
 PC1 → SW1 → SW2 → PC3
 
 The ICMP Echo Reply followed the reverse path.
+
+![ICMP Traffic Simulation](Screenshot%202026-11-10%20182101.png)
+
+*ICMP traffic traveling between PC1 and PC3 in Simulation Mode.*
 
 I verified connectivity using the following command on PC1:
 
@@ -69,6 +79,10 @@ Results:
 - Packet loss: 0%
 - Average round-trip time: 7 ms
 
+![Successful Ping Test](Screenshot%202026-11-10%20182047.png)
+
+*Successful connectivity test between PC1 and PC3 with zero packet loss.*
+
 ### 3. Examining the ARP Table
 
 I used the following command on PC1 to examine its ARP table:
@@ -82,6 +96,10 @@ The ARP table contained the following dynamically learned entry:
 | IP Address | MAC Address | Type |
 |------------|-------------|------|
 | 192.168.1.3 | 0004.9a6e.d870 | Dynamic |
+
+![PC1 ARP Table](Screenshot%202026-11-10%20182522.png)
+
+*PC1's ARP table displaying the dynamically learned MAC address of PC3.*
 
 This demonstrated how an end device maintains a mapping between an IPv4 address and its corresponding MAC address.
 
@@ -105,6 +123,10 @@ Both switches dynamically learned the MAC addresses of all four PCs.
 | PC3 | 0004.9a6e.d870 | Gi0/1 | Dynamic |
 | PC4 | 0001.647b.3119 | Gi0/1 | Dynamic |
 
+![SW1 MAC Address Table](Screenshot%202026-11-10%20192127.png)
+
+*SW1 displaying four dynamically learned MAC addresses, including two learned through its GigabitEthernet0/1 interface.*
+
 #### SW2 MAC Address Table
 
 | Device | MAC Address | Interface | Type |
@@ -113,6 +135,10 @@ Both switches dynamically learned the MAC addresses of all four PCs.
 | PC2 | 0060.5c56.14d3 | Gi0/1 | Dynamic |
 | PC3 | 0004.9a6e.d870 | Fa0/1 | Dynamic |
 | PC4 | 0001.647b.3119 | Fa0/2 | Dynamic |
+
+![SW2 MAC Address Table](Screenshot%202026-11-10%20192440.png)
+
+*SW2 displaying dynamically learned MAC addresses for both directly connected and remotely connected PCs.*
 
 All four dynamically learned MAC addresses were associated with VLAN 1.
 
@@ -134,6 +160,18 @@ I then verified that the entries had been removed by running:
 show mac address-table
 ```
 
+#### SW1 After Clearing Dynamic Entries
+
+![SW1 Cleared MAC Address Table](Screenshot%202026-11-10%20192713.png)
+
+*SW1 displaying an empty MAC address table after clearing its dynamic entries.*
+
+#### SW2 After Clearing Dynamic Entries
+
+![SW2 Cleared MAC Address Table](Screenshot%202026-11-10%20192626.png)
+
+*SW2 displaying an empty MAC address table after clearing its dynamic entries.*
+
 Both switches displayed empty MAC address tables following the operation.
 
 As new Ethernet frames enter the switches, they can dynamically relearn source MAC addresses.
@@ -150,19 +188,20 @@ This reinforced my understanding of Cisco IOS command modes and the importance o
 
 | Command | Purpose |
 |---------|---------|
-| ping 192.168.1.3 | Verify connectivity between PC1 and PC3 |
-| arp -a | Display the PC's ARP table |
-| enable | Enter privileged EXEC mode |
-| show mac address-table | Display learned MAC addresses and associated interfaces |
-| clear mac address-table dynamic | Remove dynamically learned MAC address entries |
-| exit | Return to the previous CLI mode |
+| `ping 192.168.1.3` | Verify connectivity between PC1 and PC3 |
+| `arp -a` | Display the PC's ARP table |
+| `enable` | Enter privileged EXEC mode |
+| `show mac address-table` | Display learned MAC addresses and associated interfaces |
+| `clear mac address-table dynamic` | Remove dynamically learned MAC address entries |
+| `exit` | Return to the previous CLI mode |
 
 ## Key Takeaways
 
 - Ethernet switches operate primarily at Layer 2 of the OSI model.
 - Switches dynamically learn MAC addresses by examining the source MAC address of incoming frames.
 - Broadcast frames are flooded through eligible interfaces within the same VLAN, excluding the incoming interface.
-- Known unicast frames are forwarded through the interface associated with the destination MAC address.
+- Unknown unicast frames are flooded through eligible interfaces within the same VLAN, excluding the incoming interface.
+- Known unicast frames are forwarded through the interface associated with the destination MAC address when that interface differs from the incoming interface.
 - ARP resolves IPv4 addresses to MAC addresses within a local network.
 - ARP tables and MAC address tables serve different purposes.
 - Multiple MAC addresses can be learned through a single switch interface.
