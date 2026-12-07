@@ -23,8 +23,4 @@ with an expected graduation date of December 2026.
 - Improve network troubleshooting skills
 - Document my progress throughout my CCNA studies
 
-## Lab Progress
 
-| Lab | Topic | Status |
-|-----|-------|--------|
-| Day 1 | Network Devices | Completed |
