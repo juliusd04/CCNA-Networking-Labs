@@ -28,7 +28,7 @@ The network consists of one router, three switches, and three end devices distri
 - SW2 connects PC2 to R1.
 - SW3 connects PC3 to R1.
 
-![Network Topology](Screenshot%202026-12-12%20221513.webp)
+![Network Topology](Screenshot%202026-12-12%20221513.png)
 
 ### Logical Network Layout
 
@@ -209,7 +209,7 @@ I manually assigned static IPv4 addresses and subnet masks to the FastEthernet i
 - Subnet Mask: 255.0.0.0
 - Default Gateway: 15.255.255.254
 
-![PC1 IPv4 Configuration](Screenshot%202026-12-12%20222819.webp)
+![PC1 IPv4 Configuration](Screenshot%202026-12-12%20222819.png)
 
 ### PC2 Configuration
 
@@ -217,7 +217,7 @@ I manually assigned static IPv4 addresses and subnet masks to the FastEthernet i
 - Subnet Mask: 255.255.0.0
 - Intended Default Gateway: 182.98.255.254
 
-![PC2 IPv4 Configuration](Screenshot%202026-12-12%20222945.webp)
+![PC2 IPv4 Configuration](Screenshot%202026-12-12%20222945.png)
 
 ### PC3 Configuration
 
@@ -225,7 +225,7 @@ I manually assigned static IPv4 addresses and subnet masks to the FastEthernet i
 - Subnet Mask: 255.255.255.0
 - Intended Default Gateway: 201.191.20.254
 
-![PC3 IPv4 Configuration](Screenshot%202026-12-12%20222915.webp)
+![PC3 IPv4 Configuration](Screenshot%202026-12-12%20222915.png)
 
 The default gateway allows an end device to communicate with destinations outside its local network.
 
@@ -323,7 +323,7 @@ I used Packet Tracer Simulation Mode to observe ICMP traffic as it traveled betw
 
 The simulation event list allowed me to examine the sequence of devices involved in forwarding the packets.
 
-![ICMP Simulation Events](Screenshot%202026-12-12%20223505.webp)
+![ICMP Simulation Events](Screenshot%202026-12-12%20223505.png)
 
 ### ICMP Echo Request Path
 
@@ -337,7 +337,7 @@ PC1 -> SW1 -> R1 -> SW3 -> PC3
 PC3 -> SW3 -> R1 -> SW1 -> PC1
 ```
 
-![ICMP Packet Forwarding](Screenshot%202026-12-12%20223513.webp)
+![ICMP Packet Forwarding](Screenshot%202026-12-12%20223513.png)
 
 The simulation demonstrated the difference between Layer 2 switching and Layer 3 routing.
 
