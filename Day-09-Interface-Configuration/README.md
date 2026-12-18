@@ -28,7 +28,7 @@ I also performed network troubleshooting, verified connectivity between end devi
 
 The network consists of one Cisco 2911 router, two Cisco 2960-24TT switches, and four end devices operating within the same IPv4 subnet.
 
-![Network Topology](Screenshot%202026-12-15%20204012.webp)
+![Network Topology](Screenshot%202026-12-15%20204012.png)
 
 ### Network Addressing
 
@@ -69,19 +69,19 @@ I manually assigned static IPv4 addresses and subnet masks to all four PCs.
 
 ### PC1
 
-![PC1 Configuration](Screenshot%202026-12-15%20205227.webp)
+![PC1 Configuration](Screenshot%202026-12-15%20205227.png)
 
 ### PC2
 
-![PC2 Configuration](Screenshot%202026-12-15%20205320.webp)
+![PC2 Configuration](Screenshot%202026-12-15%20205320.png)
 
 ### PC3
 
-![PC3 Configuration](Screenshot%202026-12-15%20205358.webp)
+![PC3 Configuration](Screenshot%202026-12-15%20205358.png)
 
 ### PC4
 
-![PC4 Configuration](Screenshot%202026-12-15%20205424.webp)
+![PC4 Configuration](Screenshot%202026-12-15%20205424.png)
 
 ## 3. SW1 Interface Configuration
 
@@ -192,7 +192,7 @@ no shutdown
 description # to endhosts #
 ```
 
-![Restoring Active Interfaces](Screenshot%202026-12-15%20211802.webp)
+![Restoring Active Interfaces](Screenshot%202026-12-15%20211802.png)
 
 Both interfaces successfully returned to an operational state.
 
@@ -282,7 +282,7 @@ I used Simulation Mode to observe ARP and ICMP communication between devices.
 
 ### ARP Communication
 
-![ARP Simulation](Screenshot%202026-12-15%20212727.webp)
+![ARP Simulation](Screenshot%202026-12-15%20212727.png)
 
 The ARP request originated from PC4 and was broadcast through SW2 and SW1 to devices within the local broadcast domain.
 
@@ -290,7 +290,7 @@ PC1 responded with its MAC address, allowing PC4 to communicate directly with th
 
 ### ICMP Communication
 
-![ICMP Simulation](Screenshot%202026-12-15%20212827.webp)
+![ICMP Simulation](Screenshot%202026-12-15%20212827.png)
 
 The ICMP Echo Request followed the path:
 
