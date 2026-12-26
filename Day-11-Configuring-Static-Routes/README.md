@@ -420,11 +420,19 @@ This reinforced the importance of verifying configurations throughout the implem
 
 ## Packet Tracer Lab File
 
-The completed Packet Tracer lab file was saved and is intended to be included in this repository for hands-on review.
+The completed Cisco Packet Tracer lab file is included in this repository for hands-on review and replication.
 
-[Download Packet Tracer Lab](Day%2011%20Lab%20-%20Configuring%20Static%20Routes.pkt)
+[Download Completed Packet Tracer Lab](Day%2011%20Lab%20-%20Configuring%20Static%20Routes%20COMPLETED.pkt)
 
-The file can be opened using Cisco Packet Tracer to examine the network topology, router configurations, static routes, and connectivity.
+The file can be opened using Cisco Packet Tracer to examine the network topology, router configurations, static routes, and connectivity between remote networks.
+
+### Instructions
+
+1. Download the completed .pkt file from this repository.
+2. Open the file using Cisco Packet Tracer.
+3. Examine the network topology and device configurations.
+4. Review the routing tables on R1, R2, and R3.
+5. Perform ping and traceroute tests between PC1 and PC2.
 
 ## Key Takeaways
 
